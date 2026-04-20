@@ -18,6 +18,7 @@ const DEFAULT_OPTIONS: AppOptions = {
   qualityParams: "balanced",
   isolateMainItem: false,
   addMetadata: false,
+  customPrompt: "",
 };
 
 export default function App() {
@@ -82,6 +83,7 @@ export default function App() {
       qualityLevel,
       aspectRatio: opts.aspectRatio,
       isolateMainItem: opts.isolateMainItem,
+      customPrompt: opts.customPrompt,
     };
   };
 
@@ -106,7 +108,7 @@ export default function App() {
     try {
       const base64 = await fileToBase64(img.file);
       const parts = base64.split(",");
-      const metadata = await getSeoMetadata(parts[1], img.file.type);
+      const metadata = await getSeoMetadata(parts[1], img.file.type, options.customPrompt);
       if (metadata) {
         setImages((prev) => prev.map((i) => i.id === img.id ? { 
           ...i, 
@@ -574,6 +576,21 @@ export default function App() {
                     <span className="text-xs text-neutral-500 mt-0.5 text-purple-600/80">Add custom fields for Title and Alt Text per image.</span>
                   </div>
                 </label>
+              </section>
+
+              <section className="space-y-4 pt-4 border-t border-neutral-100">
+                <h3 className="text-xs font-bold uppercase tracking-widest text-neutral-400">Custom Prompts</h3>
+                
+                <div>
+                  <label className="text-sm font-semibold mb-1.5 block text-neutral-700">Item Description / Context</label>
+                  <textarea 
+                    value={options.customPrompt}
+                    onChange={e => setOptions({...options, customPrompt: e.target.value})}
+                    placeholder="e.g., Red Nike running shoes. Target audience: runners. Emphasize lightweight."
+                    className="w-full bg-neutral-50 border border-neutral-200 rounded-xl px-3 py-2 text-sm focus:border-blue-500 outline-none h-24 resize-none"
+                  />
+                  <p className="text-xs text-neutral-500 mt-1">Provide hints for SEO metadata generation or theme color matching.</p>
+                </div>
               </section>
             </div>
           </aside>

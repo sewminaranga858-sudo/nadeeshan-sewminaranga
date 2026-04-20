@@ -2,9 +2,11 @@ import { GoogleGenAI, Type } from "@google/genai";
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
-export async function getSeoMetadata(base64Image: string, mimeType: string) {
+export async function getSeoMetadata(base64Image: string, mimeType: string, customPrompt?: string) {
   try {
-    const prompt = "You are an SEO expert. Analyze this image and provide SEO metadata.";
+    const defaultInstruction = "You are an SEO expert. Analyze this image and provide SEO metadata.";
+    const userInstruction = customPrompt ? ` User provided following context/description about this item: "${customPrompt}". Please use this context to generate highly accurate and tailored metadata.` : "";
+    const prompt = defaultInstruction + userInstruction;
 
     const response = await ai.models.generateContent({
       model: "gemini-3-flash-preview",
@@ -52,8 +54,11 @@ export async function getSeoMetadata(base64Image: string, mimeType: string) {
   }
 }
 
-export async function detectMainObject(base64Image: string, mimeType: string) {
+export async function detectMainObject(base64Image: string, mimeType: string, customPrompt?: string) {
   try {
+    const defaultLogic = "Locate the main distinct object or product in this image. Provide its bounding box as normalized coordinates (0 to 1000).";
+    const addedContext = customPrompt ? ` The user specifies the following context to help identify it: "${customPrompt}".` : "";
+    
     const response = await ai.models.generateContent({
       model: "gemini-3-flash-preview",
       contents: [
@@ -63,7 +68,7 @@ export async function detectMainObject(base64Image: string, mimeType: string) {
             mimeType: mimeType,
           },
         },
-        "Locate the main distinct object or product in this image. Provide its bounding box as normalized coordinates (0 to 1000)."
+        defaultLogic + addedContext
       ],
       config: {
         responseMimeType: "application/json",

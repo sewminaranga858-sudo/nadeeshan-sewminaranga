@@ -11,6 +11,7 @@ export interface ProcessOptions {
   qualityLevel: number; // 0 to 1
   aspectRatio: "original" | "square" | "16:9" | "custom";
   isolateMainItem: boolean;
+  customPrompt?: string;
 }
 
 export const processImage = async (
@@ -52,7 +53,7 @@ export const processImage = async (
     // Need base64 for gemini
     const base64 = await fileToBase64(file);
     const parts = base64.split(",");
-    const box = await detectMainObject(parts[1], file.type);
+    const box = await detectMainObject(parts[1], file.type, options.customPrompt);
     if (box) {
       const padding = 0.05; // 5% padding
       const ymin = Math.max(0, box.ymin - padding);

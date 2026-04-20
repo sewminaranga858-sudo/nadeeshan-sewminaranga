@@ -29,6 +29,7 @@ export interface AppOptions {
   qualityParams: "high" | "balanced" | "max_compress";
   isolateMainItem: boolean;
   addMetadata: boolean;
+  customPrompt: string;
 }
 
 export const PRESETS = {
@@ -44,6 +45,7 @@ export const PRESETS = {
     qualityParams: "high",
     isolateMainItem: true,
     addMetadata: true,
+    customPrompt: "",
   } as AppOptions,
   Thumbnail: {
     resolutionWidth: 300,
@@ -57,6 +59,7 @@ export const PRESETS = {
     qualityParams: "max_compress",
     isolateMainItem: false,
     addMetadata: false,
+    customPrompt: "",
   } as AppOptions,
   HeroImage: {
     resolutionWidth: 1920,
@@ -70,6 +73,7 @@ export const PRESETS = {
     qualityParams: "high",
     isolateMainItem: false,
     addMetadata: true,
+    customPrompt: "",
   } as AppOptions,
   Banner: {
     resolutionWidth: 1200,
@@ -83,6 +87,7 @@ export const PRESETS = {
     qualityParams: "high",
     isolateMainItem: false,
     addMetadata: true,
+    customPrompt: "",
   } as AppOptions,
   Icon: {
     resolutionWidth: 180,
@@ -96,5 +101,6 @@ export const PRESETS = {
     qualityParams: "max_compress",
     isolateMainItem: true,
     addMetadata: false,
+    customPrompt: "",
   } as AppOptions,
 };
